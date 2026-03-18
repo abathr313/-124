@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>إدارة الموظفين | أباذر البحراني</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Tajawal:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container" id="main-app">
+        <!-- Background Elements -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+
+        <!-- Header Section -->
+        <header class="glass-header">
+            <div class="user-profile">
+                <div class="avatar-glow">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <div class="header-text">
+                    <h1>مرحباً، أباذر</h1>
+                    <p>لوحة التحكم الفاخرة</p>
+                </div>
+            </div>
+            <button class="notification-btn">
+                <i class="fa-solid fa-bell"></i>
+                <span class="badge"></span>
+            </button>
+        </header>
+
+        <!-- Dynamic Statistics -->
+        <section class="stats-grid">
+            <div class="stat-card glass interactive">
+                <i class="fa-solid fa-users icon"></i>
+                <div class="stat-info">
+                    <span class="label">إجمالي الموظفين</span>
+                    <span class="value" id="total-employees">0</span>
+                </div>
+            </div>
+            <div class="stat-card glass interactive">
+                <i class="fa-solid fa-user-check icon"></i>
+                <div class="stat-info">
+                    <span class="label">المناوبون حالياً</span>
+                    <span class="value" id="active-employees">0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            <!-- Dashboard/List View -->
+            <div id="view-dashboard" class="app-view">
+                <div class="section-header">
+                    <h2>قائمة الموظفين</h2>
+                    <div class="search-bar glass">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="search-input" placeholder="بحث عن موظف...">
+                    </div>
+                </div>
+
+                <div id="employee-list" class="employee-grid">
+                    <!-- Employee cards -->
+                </div>
+            </div>
+
+            <!-- Reports View -->
+            <div id="view-reports" class="app-view" style="display: none;">
+                <div class="section-header" style="display: flex; justify-content: space-between; align-items: center;">
+                    <h2>التقارير المالية</h2>
+                    <button id="export-csv" class="btn-action-small glass" style="font-size: 0.7rem; padding: 5px 12px; color: var(--primary);">
+                        <i class="fa-solid fa-file-export"></i> تصدير Excel
+                    </button>
+                </div>
+                
+                <div class="reports-container">
+                    <div class="report-summary glass">
+                        <div class="summary-item">
+                            <span class="label">إجمالي المستحقات</span>
+                            <span class="value color-primary" id="rep-total-budget">0 د.ع</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">متوسط الرواتب</span>
+                            <span class="value" id="rep-avg-salary">0 د.ع</span>
+                        </div>
+                    </div>
+
+                    <div class="detailed-stats-list" id="reports-list">
+                        <!-- Detailed stats for each employee -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Floating Action Button -->
+        <button class="fab" id="open-add-modal">
+            <i class="fa-solid fa-plus"></i>
+        </button>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav glass">
+            <a href="#" class="nav-item active" data-view="dashboard">
+                <i class="fa-solid fa-house"></i>
+                <span>الرئيسية</span>
+            </a>
+            <a href="#" class="nav-item" data-view="list">
+                <i class="fa-solid fa-address-book"></i>
+                <span>الموظفين</span>
+            </a>
+            <a href="#" class="nav-item" data-view="reports">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>التقارير</span>
+            </a>
+        </nav>
+
+        <!-- Branding Footer -->
+        <footer class="branding">
+            <p>Developed with ❤️ by <span class="designer-name">Abafer Al-Bahrani</span></p>
+        </footer>
+
+        <!-- Modal for Adding/Editing Employee -->
+        <div id="employee-modal" class="modal-overlay">
+            <div class="modal-content glass">
+                <header class="modal-header">
+                    <h3 id="modal-title">إضافة موظف جديد</h3>
+                    <button class="close-modal" id="close-modal">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </header>
+                <form id="employee-form" class="luxury-form">
+                    <div class="input-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" id="emp-name" required placeholder="أدخل اسم الموظف">
+                    </div>
+                    <div class="input-group">
+                        <label>المسمى الوظيفي</label>
+                        <input type="text" id="emp-role" required placeholder="مثال: مدير مشروع">
+                    </div>
+                    <div class="row-inputs">
+                        <div class="input-group">
+                            <label>أجر اليوم (د.ع)</label>
+                            <input type="number" id="emp-daily-rate" required placeholder="مثلاً: 25000">
+                        </div>
+                        <div class="input-group">
+                            <label>أيام الدوام</label>
+                            <input type="number" id="emp-days" required placeholder="0">
+                        </div>
+                    </div>
+                    <div class="row-inputs">
+                        <div class="input-group">
+                            <label>أيام الغياب</label>
+                            <input type="number" id="emp-absent" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label>أيام الإجازة</label>
+                            <input type="number" id="emp-leave" placeholder="0">
+                        </div>
+                    </div>
+                    <div class="row-inputs">
+                        <div class="input-group">
+                            <label>الخصومات (د.ع)</label>
+                            <input type="number" id="emp-deduction" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label>المكافآت (د.ع)</label>
+                            <input type="number" id="emp-bonus" placeholder="0">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>القسم</label>
+                        <select id="emp-dept">
+                            <option value="الإدارة">الإدارة</option>
+                            <option value="التقنية">التقنية</option>
+                            <option value="المبيعات">المبيعات</option>
+                            <option value="الموارد البشرية">الموارد البشرية</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>الحالة</label>
+                        <div class="toggle-group">
+                            <input type="radio" name="status" id="status-active" value="active" checked>
+                            <label for="status-active">نشط</label>
+                            <input type="radio" name="status" id="status-inactive" value="inactive">
+                            <label for="status-inactive">غائب</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <span>حفظ البيانات</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
